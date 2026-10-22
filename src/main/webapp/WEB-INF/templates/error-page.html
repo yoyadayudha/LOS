@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Terjadi Kesalahan</title>
+            <link th:href= "@{/css/bootstrap.min.css}" rel="stylesheet">
+    </head>
+        <body>
+            <div class="container py-5 text-center">
+                <h1 class="display-1" th:text="${status}">500</h1>
+                <h3 th:text="${title}">Terjadi Kesalahan</h3>
+                <p class="text-muted" th:text="${message}">Pesan error</p>
+                <a th:href= "@{/applications/dashboard}" class="btn btn-primary">Kembali ke Dashboard</a>
+            </div>
+        </body>
+</html>
