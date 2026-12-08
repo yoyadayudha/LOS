@@ -17,8 +17,8 @@ import jakarta.persistence.Column;
 
 @Entity
 @Table(name = "users")
-@Getter 
-@Setter 
+@Getter
+@Setter
 
 public class User {
     @Id
