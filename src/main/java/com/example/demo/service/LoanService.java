@@ -41,6 +41,7 @@ public class LoanService {
     private final LoanApprovalRepository loanApprovalRepository;
     private final UserRepository userRepository;
     private final DebtorRepository debtorRepository;
+    private final LmsClientService lmsClientService;
 
     private User getCurrentUser(){
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
@@ -461,7 +462,21 @@ public class LoanService {
             logBaru.setUser(currUserInDb);
         }
 
+        if("APPROVED".equals(action)){
+            String userAo = null;
+            if(loan.getCreatedBy() != null){
+                userAo = userRepository.findById(loan.getCreatedBy())
+                                                .map(User::getUdomain)
+                                                .orElse(null);
+            }
 
+            if (userAo == null && currUserInDb != null){
+                userAo = currUserInDb.getUdomain();
+            }
+
+            lmsClientService.sendApprovedCredit(loan, userAo);
+
+        }
         loanApprovalRepository.saveAndFlush(logBaru);
     }
 
