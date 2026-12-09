@@ -30,7 +30,7 @@ public class LmsClientService {
         Debtor debtor = loan.getDebtor();
 
         String productTypeName = (loan.getProductType() != null) ? loan.getProductType().name() : null;
-        String collateralTypeName = (loan.getProductType() != null) ? loan.getProductType().name() : null;
+        String collateralTypeName = (loan.getCollateralType() != null) ? loan.getCollateralType().name() : null;
         payload.setNoReferensi(loan.getApplicationNumber());
         payload.setTipeProduk(collateralTypeName);
         payload.setIdCustomer(debtor != null ? debtor.getId() : null);
