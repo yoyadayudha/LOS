@@ -465,9 +465,10 @@ public class LoanService {
         if("APPROVED".equals(action)){
             String userAo = null;
             if(loan.getCreatedBy() != null){
-                userAo = userRepository.findById(loan.getCreatedBy())
-                                                .map(User::getUdomain)
-                                                .orElse(null);
+                User creator = userRepository.findById(loan.getCreatedBy()).orElse(null);
+                if(creator != null){
+                    userAo = creator.getUdomain();
+                }
             }
 
             if (userAo == null && currUserInDb != null){
